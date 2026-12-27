@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2a4a">
+
+  <style>
+    :root {
+      --navy:#0f2a4a;
+      --navy2:#1c4373;
+      --bg:#f3f5f9;
+      --card:#fff;
+      --ink:#0f172a;
+      --mute:#64748b;
+      --line:#e5e9f0;
+      --red:#dc2626;
+      --violet:#7c3aed;
+      --blue:#2563eb;
+      --green:#16a34a;
+    }
+
+    * {
+      box-sizing:border-box;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust:100%;
+      text-size-adjust:100%;
+    }
+
+    html,body {
+      margin:0;
+      width:100%;
+      overflow-x:hidden;
+    }
+
+    body {
+      background:var(--bg);
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      font-size:16px;
+      line-height:1.4;
+    }
+
+    button,input,textarea {
+      font-family:inherit;
+      touch-action:manipulation;
+    }
+
+    button {
+      border:0;
+      cursor:pointer;
+      color:inherit;
+    }
+
+    svg.i {
+      width:1em;
+      height:1em;
+      fill:none;
+      stroke:currentColor;
+      stroke-width:2;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+      flex:none;
+    }
+
+    .hide {display:none!important}
+
+    .app {
+      width:100%;
+      max-width:480px;
+      margin:0 auto;
+      min-height:100vh;
+      min-height:100dvh;
+      padding-bottom:calc(86px + env(safe-area-inset-bottom));
+    }
+
+    .screen {
+      display:none;
+      padding:16px;
+    }
+
+    .screen.on {display:block}
+
+    /* Header and balance */
+
+    .hero {
+      background:linear-gradient(145deg,var(--navy),var(--navy2));
+      color:#fff;
+      border-radius:22px;
+      padding:22px 20px;
+      box-shadow:0 10px 24px -12px rgba(15,42,74,.7);
+    }
+
+    .hero .t {
+      font-size:13px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      opacity:.75;
+      font-weight:600;
+    }
+
+    .hero .v {
+      font-size:clamp(30px,10vw,42px);
+      font-weight:700;
+      margin-top:6px;
+      font-variant-numeric:tabular-nums;
+    }
+
+    .hero .v small {
+      font-size:.5em;
+      font-weight:600;
+      opacity:.75;
+      margin-right:6px;
+    }
+
+    .hero.neg .v {color:#fecaca}
+
+    .sect {
+      font-size:13px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--mute);
+      font-weight:700;
+      margin:22px 4px 10px;
+    }
+
+    /* Home action buttons */
+
+    .act {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      width:100%;
+      background:var(--card);
+      border-radius:18px;
+      padding:14px 16px;
+      margin-bottom:10px;
+      text-align:left;
+      box-shadow:0 1px 2px rgba(15,23,42,.06);
+      min-height:72px;
+    }
+
+    .act:active {transform:scale(.985)}
+
+    .act .ic {
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      font-size:24px;
+      color:#fff;
+      flex:none;
+    }
+
+    .act .tx {flex:1;min-width:0}
+
+    .act .tx b {
+      display:block;
+      font-size:17px;
+      font-weight:700;
+    }
+
+    .act .tx span {
+      font-size:13px;
+      color:var(--mute);
+    }
+
+    .act .ch {
+      color:#94a3b8;
+      font-size:20px;
+    }
+
+    .c-red {background:var(--red)}
+    .c-violet {background:var(--violet)}
+    .c-blue {background:var(--blue)}
+    .c-green {background:var(--green)}
+
+    /* Mom balance */
+
+    .owe {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:12px;
+      background:#f5f3ff;
+      border:1px solid #ddd6fe;
+      border-radius:18px;
+      padding:14px 16px;
+    }
+
+    .owe .t {
+      font-size:12px;
+      color:#6d28d9;
+      font-weight:700;
+      text-transform:uppercase;
+    }
+
+    .owe .v {
+      font-size:23px;
+      font-weight:700;
+      color:#5b21b6;
+    }
+
+    .owe .go {
+      background:#6d28d9;
+      color:#fff;
+      border-radius:12px;
+      padding:11px 14px;
+      font-weight:700;
+      font-size:14px;
+      white-space:nowrap;
+    }
+
+    /* Entry screens */
+
+    .top {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:14px;
+    }
+
+    .back {
+      background:var(--card);
+      border-radius:14px;
+      width:46px;
+      height:46px;
+      font-size:22px;
+      display:grid;
+      place-items:center;
+      box-shadow:0 1px 2px rgba(15,23,42,.08);
+    }
+
+    .title {
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .amount {
+      background:var(--card);
+      border-radius:20px;
+      text-align:center;
+      padding:20px 14px;
+      margin-bottom:12px;
+    }
+
+    .amount .cur {
+      font-size:13px;
+      color:var(--mute);
+      font-weight:700;
+    }
+
+    .amount .n {
+      font-size:clamp(40px,14vw,56px);
+      font-weight:700;
+      word-break:break-all;
+    }
+
+    .daybtn {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      margin:0 auto 14px;
+      width:max-content;
+      max-width:100%;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:9px 16px;
+      font-weight:600;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .daybtn input {
+      position:absolute;
+      inset:0;
+      opacity:0;
+      width:100%;
+      height:100%;
+    }
+
+    .pad {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+    }
+
+    .pad button {
+      background:var(--card);
+      border-radius:16px;
+      height:60px;
+      font-size:26px;
+      font-weight:600;
+      display:grid;
+      place-items:center;
+      box-shadow:0 1px 2px rgba(15,23,42,.08);
+    }
+
+    .pad button:active {background:#e8edf5}
+
+    .ok {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      width:100%;
+      margin-top:14px;
+      padding:17px;
+      border-radius:16px;
+      font-size:18px;
+      font-weight:700;
+      color:#fff;
+    }
+
+    .ok:disabled {opacity:.45}
+
+    /* Food selection */
+
+    .food-intro {
+      color:var(--mute);
+      font-size:13px;
+      margin:-5px 3px 14px;
+    }
+
+    .pics {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    .pics button {
+      background:var(--card);
+      border:2px solid transparent;
+      border-radius:18px;
+      padding:18px 8px 14px;
+      font-size:15px;
+      font-weight:700;
+      color:#334155;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      min-height:112px;
+      box-shadow:0 1px 2px rgba(15,23,42,.06);
+    }
+
+    .pics button.selected {
+      border-color:var(--blue);
+      background:#eff6ff;
+    }
+
+    .pics .ci {
+      width:52px;
+      height:52px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      font-size:27px;
+      background:#eef2f9;
+      color:var(--navy2);
+    }
+
+    .food-description {
+      background:#fff;
+      border-radius:18px;
+      padding:16px;
+      margin-top:12px;
+      box-shadow:0 1px 3px rgba(0,0,0,.06);
+    }
+
+    .food-description label {
+      display:block;
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .food-description input,
+    .food-description textarea {
+      width:100%;
+      padding:13px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      font-size:16px;
+      background:#fff;
+      color:var(--ink);
+      outline:none;
+    }
+
+    .food-description textarea {
+      min-height:75px;
+      resize:vertical;
+    }
+
+    .food-description input:focus,
+    .food-description textarea:focus {
+      border-color:var(--blue);
+    }
+
+    .save-food {
+      background:var(--red);
+    }
+
+    .err {
+      background:#fef2f2;
+      color:#b91c1c;
+      border:1px solid #fecaca;
+      border-radius:14px;
+      padding:12px;
+      margin-top:12px;
+      text-align:center;
+      font-weight:600;
+      font-size:14px;
+    }
+
+    /* Saved screen */
+
+    .done {
+      text-align:center;
+      padding-top:64px;
+    }
+
+    .done .circ {
+      width:104px;
+      height:104px;
+      border-radius:50%;
+      background:#dcfce7;
+      color:var(--green);
+      display:grid;
+      place-items:center;
+      font-size:56px;
+      margin:0 auto;
+    }
+
+    .done .t {
+      font-size:26px;
+      font-weight:700;
+      margin:20px 0 4px;
+    }
+
+    .done .s {
+      color:var(--mute);
+      margin-bottom:26px;
+    }
+
+    /* Monthly screen */
+
+    .msw {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:12px;
+    }
+
+    .mb {
+      background:var(--card);
+      border-radius:14px;
+      width:48px;
+      height:48px;
+      font-size:22px;
+      display:grid;
+      place-items:center;
+      box-shadow:0 1px 2px rgba(15,23,42,.08);
+      color:var(--navy);
+      flex:none;
+    }
+
+    .ml {
+      flex:1;
+      position:relative;
+      overflow:hidden;
+      background:var(--card);
+      border-radius:14px;
+      height:48px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      font-weight:700;
+      color:var(--navy);
+    }
+
+    .ml input {
+      position:absolute;
+      inset:0;
+      opacity:0;
+      width:100%;
+      height:100%;
+    }
+
+    .pdfbtn {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      width:100%;
+      margin:0 0 12px;
+      padding:14px;
+      border-radius:14px;
+      background:#fff;
+      border:1px solid var(--line);
+      font-size:16px;
+      font-weight:700;
+      color:var(--navy);
+    }
+
+    .pdfbtn:disabled {opacity:.6}
+
+    .pdflink {
+      display:block;
+      text-align:center;
+      margin:0 0 12px;
+      font-size:14px;
+      font-weight:600;
+      color:var(--blue);
+      text-decoration:underline;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .stat {
+      background:var(--card);
+      border-radius:16px;
+      padding:14px;
+      box-shadow:0 1px 2px rgba(15,23,42,.06);
+    }
+
+    .stat .h {
+      color:var(--mute);
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .stat .n {
+      font-size:20px;
+      font-weight:700;
+      margin-top:6px;
+    }
+
+    /* Food report */
+
+    .food-report {
+      background:#fff;
+      border-radius:18px;
+      padding:14px;
+      margin-bottom:12px;
+      box-shadow:0 1px 3px rgba(0,0,0,.06);
+    }
+
+    .food-report-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      padding:12px 0;
+      border-bottom:1px solid var(--line);
+      font-size:14px;
+    }
+
+    .food-report-row:last-child {border-bottom:0}
+
+    .food-report-row b {
+      font-size:15px;
+      white-space:nowrap;
+    }
+
+    /* Category and transaction lists */
+
+    .list {
+      background:var(--card);
+      border-radius:18px;
+      padding:2px 14px;
+      box-shadow:0 1px 2px rgba(15,23,42,.06);
+    }
+
+    .row {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .row:last-child {border:0}
+
+    .row .ri {
+      width:40px;
+      height:40px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      font-size:20px;
+      background:#eef2f9;
+      color:var(--navy2);
+      flex:none;
+    }
+
+    .row .ri.v {
+      background:#f5f3ff;
+      color:var(--violet);
+    }
+
+    .row .ri.b {
+      background:#eff6ff;
+      color:var(--blue);
+    }
+
+    .row .m {
+      flex:1;
+      min-width:0;
+    }
+
+    .row .m b {
+      display:block;
+      font-size:14px;
+      font-weight:600;
+      overflow-wrap:anywhere;
+    }
+
+    .row .m span {
+      display:block;
+      font-size:12px;
+      color:var(--mute);
+    }
+
+    .row .m .transaction-time {
+      color:var(--blue);
+      font-size:12px;
+      font-weight:700;
+      margin-top:3px;
+    }
+
+    .row .a {
+      font-weight:700;
+      font-size:14px;
+      white-space:nowrap;
+    }
+
+    .row .a.plus {color:var(--green)}
+
+    .row .x {
+      background:#f4f6fa;
+      border-radius:10px;
+      width:36px;
+      height:36px;
+      font-size:17px;
+      color:#94a3b8;
+      display:grid;
+      place-items:center;
+      flex:none;
+    }
+
+    .receipt {
+      display:inline-block;
+      margin-top:4px;
+      font-size:13px;
+      font-weight:700;
+      color:var(--blue);
+    }
+
+    .empty {
+      text-align:center;
+      color:var(--mute);
+      padding:20px 0;
+      font-size:14px;
+    }
+
+    /* Month cards */
+
+    .mcard {
+      display:block;
+      width:100%;
+      text-align:left;
+      background:var(--card);
+      border-radius:18px;
+      padding:16px;
+      margin-bottom:10px;
+      box-shadow:0 1px 2px rgba(15,23,42,.06);
+      border:2px solid transparent;
+    }
+
+    .mcard.cur {border-color:var(--navy2)}
+
+    .mcard .mh {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+    }
+
+    .mcard .mh b {font-size:18px}
+
+    .chip {
+      background:#e8eef8;
+      color:var(--navy);
+      font-size:11px;
+      font-weight:700;
+      border-radius:999px;
+      padding:4px 9px;
+    }
+
+    .mcard .ml2 {
+      font-size:12px;
+      color:var(--mute);
+      font-weight:600;
+      margin-top:10px;
+    }
+
+    .mcard .mv {
+      font-size:26px;
+      font-weight:700;
+      color:var(--navy);
+    }
+
+    .mcard .mv.neg {color:var(--red)}
+
+    .mcard .mr {
+      display:flex;
+      gap:12px;
+      margin-top:8px;
+      font-size:12px;
+      color:var(--mute);
+      flex-wrap:wrap;
+    }
+
+    .mcard .mr b {color:var(--ink)}
+
+    /* Bottom navigation */
+
+    .nav {
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:0;
+      margin:auto;
+      max-width:480px;
+      display:flex;
+      background:rgba(255,255,255,.97);
+      backdrop-filter:blur(8px);
+      border-top:1px solid var(--line);
+      padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+      gap:6px;
+      z-index:10;
+    }
+
+    .nav button {
+      flex:1;
+      background:none;
+      border-radius:14px;
+      padding:8px 0;
+      font-size:12px;
+      font-weight:600;
+      color:#7b8798;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:3px;
+    }
+
+    .nav button svg {font-size:24px}
+
+    .nav button.on {
+      color:var(--navy);
+      background:#e8eef8;
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- HOME -->
+  <section id="home" class="screen on">
+
+    <div class="msw">
+      <button class="mb" onclick="shift(-1)">
+        <i data-i="chevl"></i>
+      </button>
+
+      <label class="ml">
+        <span class="mt">Month</span>
+        <i data-i="cal"></i>
+        <input type="month" class="mi">
+      </label>
+
+      <button class="mb" onclick="shift(1)">
+        <i data-i="chev"></i>
+      </button>
+    </div>
+
+    <div class="hero" id="moneyBox">
+      <div class="t">Money I have</div>
+      <div class="v">
+        <small>AED</small>
+        <span id="left">0.00</span>
+      </div>
+    </div>
+
+    <div class="sect">Food expenses</div>
+
+    <button class="act" onclick="start('Expense')">
+      <span class="ic c-red">🍽️</span>
+      <span class="tx">
+        <b>Record food / expense</b>
+        <span>Tea, biryani, meals and other purchases</span>
+      </span>
+      <span class="ch"><i data-i="chev"></i></span>
+    </button>
+
+    <div class="sect">Other transactions</div>
+
+    <button class="act" onclick="start('From mom')">
+      <span class="ic c-violet"><i data-i="user"></i></span>
+      <span class="tx">
+        <b>Mom gave me</b>
+        <span>Money received from mom</span>
+      </span>
+      <span class="ch"><i data-i="chev"></i></span>
+    </button>
+
+    <button class="act" onclick="start('Back to mom')">
+      <span class="ic c-blue"><i data-i="undo"></i></span>
+      <span class="tx">
+        <b>I gave back to mom</b>
+        <span>Money returned to mom</span>
+      </span>
+      <span class="ch"><i data-i="chev"></i></span>
+    </button>
+
+    <div class="sect">Monthly income</div>
+
+    <button class="act" onclick="start('Income')">
+      <span class="ic c-green"><i data-i="work"></i></span>
+      <span class="tx">
+        <b>Salary came</b>
+        <span>Add monthly salary</span>
+      </span>
+      <span class="ch"><i data-i="chev"></i></span>
+    </button>
+
+    <button class="act" onclick="start('Transfer')">
+      <span class="ic" style="background:var(--navy2)">
+        <i data-i="home"></i>
+      </span>
+      <span class="tx">
+        <b>I sent money home</b>
+        <span>Money transferred to family</span>
+      </span>
+      <span class="ch"><i data-i="chev"></i></span>
+    </button>
+
+    <div class="owe hide" id="oweBox">
+      <div>
+        <div class="t">I must give mom</div>
+        <div class="v" id="owed">AED 0.00</div>
+      </div>
+      <button class="go" onclick="giveAll()">Give back</button>
+    </div>
+
+  </section>
+
+  <!-- AMOUNT -->
+  <section id="amountScr" class="screen">
+
+    <div class="top">
+      <button class="back" onclick="go('home')">
+        <i data-i="arrow"></i>
+      </button>
+      <div class="title" id="amtTitle">How much?</div>
+    </div>
+
+    <div class="amount">
+      <div class="cur">AED</div>
+      <div class="n" id="amtTxt">0</div>
+    </div>
+
+    <label class="daybtn">
+      <i data-i="cal"></i>
+      <span id="dayTxt">Today</span>
+      <input type="date" id="date">
+    </label>
+
+    <div class="pad" id="pad"></div>
+
+    <button class="ok" id="okBtn" disabled onclick="next()">
+      <span id="okTxt">Next</span>
+      <i data-i="chev"></i>
+    </button>
+
+  </section>
+
+  <!-- FOOD CATEGORY -->
+  <section id="picScr" class="screen">
+
+    <div class="top">
+      <button class="back" onclick="go('amountScr')">
+        <i data-i="arrow"></i>
+      </button>
+      <div class="title">What did you eat?</div>
+    </div>
+
+    <div class="food-intro">
+      Select the food category and enter what you purchased.
+    </div>
+
+    <div class="pics" id="pics"></div>
+
+    <div class="food-description">
+      <label for="foodDesc">Description of what you ate / took</label>
+      <input
+        type="text"
+        id="foodDesc"
+        placeholder="Example: Tea, chicken biryani, shawarma..."
+        maxlength="200"
+      >
+    </div>
+
+    <div class="food-description">
+      <label for="foodNotes">Additional notes (optional)</label>
+      <textarea
+        id="foodNotes"
+        placeholder="Add any additional details..."
+        maxlength="500"
+      ></textarea>
+    </div>
+
+    <div class="food-description">
+      <label for="receipt">Bill / receipt photo (optional)</label>
+      <input type="file" id="receipt" accept="image/*">
+    </div>
+
+    <button
+      class="ok save-food"
+      id="foodSaveBtn"
+      onclick="saveFood()"
+    >
+      Save Expense
+    </button>
+
+    <div class="err hide" id="picErr"></div>
+
+  </section>
+
+  <!-- SAVED -->
+  <section id="doneScr" class="screen">
+
+    <div class="done">
+      <div class="circ"><i data-i="check"></i></div>
+      <div class="t">Saved Successfully!</div>
+      <div class="s">Your transaction has been recorded.</div>
+      <button class="ok c-green" onclick="go('home')">Done</button>
+    </div>
+
+  </section>
+
+  <!-- SEE / REPORT -->
+  <section id="view" class="screen">
+
+    <div class="msw">
+      <button class="mb" onclick="shift(-1)">
+        <i data-i="chevl"></i>
+      </button>
+
+      <label class="ml">
+        <span class="mt">Month</span>
+        <i data-i="cal"></i>
+        <input type="month" class="mi">
+      </label>
+
+      <button class="mb" onclick="shift(1)">
+        <i data-i="chev"></i>
+      </button>
+    </div>
+
+    <button class="pdfbtn" id="pdfBtn" onclick="downloadPdf()">
+      <i data-i="file"></i>
+      <span id="pdfTxt">Download Monthly PDF</span>
+    </button>
+
+    <a class="pdflink hide" id="pdfLink">
+      Didn't download? Tap here to save PDF
+    </a>
+
+    <div class="hero" id="moneyBox2">
+      <div class="t">Money I have</div>
+      <div class="v">
+        <small>AED</small>
+        <span id="left2">0.00</span>
+      </div>
+    </div>
+
+    <div class="owe hide" id="oweBox2">
+      <div>
+        <div class="t">I must give mom</div>
+        <div class="v" id="owed2">AED 0.00</div>
+      </div>
+      <button class="go" onclick="giveAll()">Give back</button>
+    </div>
+
+    <div class="sect">Financial summary</div>
+
+    <div class="grid">
+      <div class="stat">
+        <div class="h">💼 Salary</div>
+        <div class="n" id="income">0.00</div>
+      </div>
+
+      <div class="stat">
+        <div class="h">🏠 Sent home</div>
+        <div class="n" id="transfer">0.00</div>
+      </div>
+
+      <div class="stat">
+        <div class="h">🛒 I spent</div>
+        <div class="n" id="spent">0.00</div>
+      </div>
+
+      <div class="stat">
+        <div class="h">👩 Mom gave me</div>
+        <div class="n" id="fromMom">0.00</div>
+      </div>
+    </div>
+
+    <div class="sect">My food expenses</div>
+
+    <div class="food-report" id="foodReport">
+      <div class="empty">Loading food expenses...</div>
+    </div>
+
+    <div class="sect">Where my money went</div>
+
+    <div class="list" id="categories"></div>
+
+    <div class="sect">Transaction history (date and time)</div>
+
+    <div class="list" id="transactions"></div>
+
+  </section>
+
+  <!-- MONTHS -->
+  <section id="months" class="screen">
+
+    <div class="top">
+      <div class="title">All my months</div>
+    </div>
+
+    <div id="monthList"></div>
+
+  </section>
+
+  <!-- NAVIGATION -->
+  <div class="nav">
+
+    <button id="navHome" class="on" onclick="go('home')">
+      <i data-i="home"></i>
+      Home
+    </button>
+
+    <button id="navMonths" onclick="go('months')">
+      <i data-i="cal"></i>
+      Months
+    </button>
+
+    <button id="navView" onclick="go('view')">
+      <i data-i="chart"></i>
+      Reports
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+/* ===== CONNECTION TO GOOGLE APPS SCRIPT ===== */
+var API_URL = 'https://script.google.com/macros/s/AKfycbwEZxyuJ_i_Bo_f2_Z-n9ifP9G7qpl2ZxN-WQFN-UUv-82TjrHG8shAlbsHlgmQESub/exec';
+
+(function() {
+  var count = 0;
+
+  function call(params, ok, fail) {
+    var name = 'cb_' + Date.now() + '_' + (count++);
+    var tag = document.createElement('script');
+    var timer = setTimeout(function() { finish(null, 'No reply. Check your internet, then check Reports before saving again.'); }, 45000);
+
+    function finish(result, error) {
+      clearTimeout(timer);
+      window[name] = function() {};
+      tag.remove();
+      if (error || (result && result.error)) {
+        if (fail) fail(new Error(error || result.error));
+      } else if (ok) {
+        ok(result);
+      }
+    }
+
+    window[name] = function(result) { finish(result); };
+    tag.onerror = function() { finish(null, 'Cannot connect to the sheet.'); };
+    params.callback = name;
+    tag.src = API_URL + '?' + new URLSearchParams(params).toString();
+    document.body.appendChild(tag);
+  }
+
+  function runner(ok, fail) {
+    return {
+      withSuccessHandler: function(f) { return runner(f, fail); },
+      withFailureHandler: function(f) { return runner(ok, f); },
+      getDashboard: function(m) { call({action:'dashboard', month:m}, ok, fail); },
+      getMonths: function() { call({action:'months'}, ok, fail); },
+      addEntry: function(d) { call({action:'add', data:JSON.stringify(d)}, ok, fail); },
+      deleteEntry: function(r, m) { call({action:'delete', row:r, month:m}, ok, fail); },
+      getMonthlyPdf: function(m) { call({action:'pdf', month:m}, ok, fail); },
+      getUploadStatus: function(id) { call({action:'uploadStatus', uploadId:id}, ok, fail); }
+    };
+  }
+
+  window.google = { script: { run: runner() } };
+})();
+</script>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  const fmt = n => Number(n || 0).toLocaleString('en-US', {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+
+  const money = n => 'AED ' + fmt(n);
+
+  const esc = s => String(s == null ? '' : s).replace(
+    /[&<>"']/g,
+    c => ({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[c])
+  );
+
+  /* ICONS */
+
+  const P = {
+    cart:'<circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/><path d="M1 2h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 7H6"/>',
+    user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    undo:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/>',
+    home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    chart:'<path d="M18 20V10M12 20V4M6 20v-6"/>',
+    arrow:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+    chevl:'<path d="M15 18l-6-6 6-6"/>',
+    chev:'<path d="M9 18l6-6-6-6"/>',
+    trash:'<path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+    check:'<path d="M20 6L9 17l-5-5"/>',
+    cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    back:'<path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M18 9l-6 6M12 9l6 6"/>',
+    work:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    food:'<path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/>',
+    drink:'<path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2"/>',
+    bus:'<rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 21v-4M16 21v-4M8 7h.01M16 7h.01"/>',
+    bag:'<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>',
+    bill:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1zM8 8h8M8 12h8"/>',
+    cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/>',
+    bank:'<path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>',
+    people:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',
+    shirt:'<path d="M20.4 5.4L16 3a4 4 0 0 1-8 0L3.6 5.4a1 1 0 0 0-.5 1.1l.9 4a1 1 0 0 0 1 .8H7v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9h1.9a1 1 0 0 0 1-.8l.9-4a1 1 0 0 0-.5-1.1z"/>',
+    drop:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 5 12 2c-.5 3-2 5.9-4 7.5S5 13 5 15a7 7 0 0 0 7 7z"/>',
+    file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>'
+  };
+
+  const icon = n =>
+    `<svg class="i" viewBox="0 0 24 24">${P[n] || P.plus}</svg>`;
+
+  const paintIcons = root =>
+    (root || document).querySelectorAll('i[data-i]').forEach(el => {
+      el.outerHTML = icon(el.dataset.i);
+    });
+
+  /* CATEGORIES */
+
+  const CATS = [
+    ['Tea','drink'],
+    ['Chicken Biryani','food'],
+    ['Beef Biryani','food'],
+    ['Other Food','plus'],
+    ['Travel','bus'],
+    ['Shopping','bag'],
+    ['Bills','bill'],
+    ['Bank / ATM','cash'],
+    ['Bank / fees','bank'],
+    ['Social','people'],
+    ['Clothing care','shirt'],
+    ['Personal care','drop'],
+    ['Other','plus']
+  ];
+
+  const CI = Object.fromEntries(CATS);
+
+  const TITLE = {
+    'Expense':'How much did you spend?',
+    'From mom':'How much did mom give?',
+    'Back to mom':'How much did you give back?',
+    'Income':'How much is your salary?',
+    'Transfer':'How much did you send home?'
+  };
+
+  const COLOR = {
+    'Expense':'var(--red)',
+    'From mom':'var(--violet)',
+    'Back to mom':'var(--blue)',
+    'Income':'var(--green)',
+    'Transfer':'var(--navy2)'
+  };
+
+  /* DATE AND MONTH */
+
+  const now = new Date();
+
+  const today = new Date(
+    now.getTime() - now.getTimezoneOffset() * 60000
+  ).toISOString().slice(0,10);
+
+  let type = 'Expense';
+  let amt = '';
+  let owed = 0;
+  let busy = false;
+  let selectedCategory = '';
+  let receiptUrl = '';
+
+  let cur = today.slice(0,7);
+  const thisMonth = today.slice(0,7);
+
+  const monthName = ym =>
+    new Date(
+      Number(ym.slice(0,4)),
+      Number(ym.slice(5,7))-1,
+      1
+    ).toLocaleDateString('en-US',{
+      month:'long',
+      year:'numeric'
+    });
+
+  const dayDefault = () =>
+    cur === thisMonth ? today : cur + '-01';
+
+  $('date').value = today;
+
+  function paintMonth() {
+    document.querySelectorAll('.mt').forEach(el => {
+      el.textContent = monthName(cur);
+    });
+
+    document.querySelectorAll('.mi').forEach(el => {
+      el.value = cur;
+    });
+  }
+
+  function shift(n) {
+    let y = Number(cur.slice(0,4));
+    let m = Number(cur.slice(5,7))-1+n;
+
+    y += Math.floor(m/12);
+    m = ((m%12)+12)%12;
+
+    setMonth(y+'-'+String(m+1).padStart(2,'0'));
+  }
+
+  function setMonth(ym) {
+    if (!/^\d{4}-\d{2}$/.test(ym)) return;
+
+    cur = ym;
+    paintMonth();
+
+    if ($('view').classList.contains('on')) {
+      load();
+    } else {
+      refresh();
+    }
+  }
+
+  document.querySelectorAll('.mi').forEach(el => {
+    el.addEventListener('change', () => setMonth(el.value));
+  });
+
+  /* NAVIGATION */
+
+  function go(id) {
+    [
+      'home',
+      'amountScr',
+      'picScr',
+      'doneScr',
+      'view',
+      'months'
+    ].forEach(s => {
+      $(s).classList.toggle('on',s===id);
+    });
+
+    document.querySelector('.nav').classList.toggle(
+      'hide',
+      !(id==='home'||id==='view'||id==='months')
+    );
+
+    $('navHome').className = id==='home'?'on':'';
+    $('navMonths').className = id==='months'?'on':'';
+    $('navView').className = id==='view'?'on':'';
+
+    window.scrollTo(0,0);
+
+    if (id==='home') refresh();
+    if (id==='view') load();
+    if (id==='months') loadMonths();
+  }
+
+  /* AMOUNT KEYPAD */
+
+  [
+    '1','2','3',
+    '4','5','6',
+    '7','8','9',
+    '.','0','back'
+  ].forEach(k => {
+    const b = document.createElement('button');
+
+    b.innerHTML = k==='back' ? icon('back') : k;
+
+    b.setAttribute(
+      'aria-label',
+      k==='back'?'Delete':k
+    );
+
+    b.onclick = () => key(k);
+
+    $('pad').appendChild(b);
+  });
+
+  function key(k) {
+    if (k==='back') {
+      amt = amt.slice(0,-1);
+    } else if (k==='.') {
+      if (!amt.includes('.')) {
+        amt = (amt||'0')+'.';
+      }
+    } else {
+      if (amt.includes('.') && amt.split('.')[1].length>=2) return;
+      if (amt.replace('.','').length>=8) return;
+
+      amt = amt==='0' ? k : amt+k;
+    }
+
+    $('amtTxt').textContent = amt||'0';
+    $('okBtn').disabled = !(Number(amt)>0);
+  }
+
+  $('date').addEventListener('change',() => {
+    const d = $('date').value||today;
+    $('dayTxt').textContent = d===today?'Today':d;
+  });
+
+  /* START TRANSACTION */
+
+  function start(t) {
+    type = t;
+    amt = '';
+    selectedCategory = '';
+
+    $('amtTxt').textContent = '0';
+    $('okBtn').disabled = true;
+    $('amtTitle').textContent = TITLE[t];
+    $('okBtn').style.background = COLOR[t];
+
+    $('okTxt').textContent =
+      t==='Expense'?'Next':'Save';
+
+    $('foodDesc').value = '';
+    $('foodNotes').value = '';
+    $('picErr').classList.add('hide');
+    $('receipt').value = '';
+    receiptUrl = '';
+
+    document.querySelectorAll('#pics button').forEach(btn => {
+      btn.classList.remove('selected');
+    });
+
+    const dd = dayDefault();
+
+    $('date').value = dd;
+    $('dayTxt').textContent = dd===today?'Today':dd;
+
+    go('amountScr');
+  }
+
+  function next() {
+    if (!(Number(amt)>0)) return;
+
+    if (type==='Expense') {
+      $('picErr').classList.add('hide');
+      go('picScr');
+    } else {
+      save('Other','');
+    }
+  }
+
+  /* FOOD CATEGORY BUTTONS */
+
+  CATS.forEach(([c,ic]) => {
+    const b = document.createElement('button');
+
+    b.innerHTML =
+      `<span class="ci">${icon(ic)}</span>${esc(c)}`;
+
+    b.onclick = () => {
+      selectedCategory = c;
+
+      document.querySelectorAll('#pics button').forEach(btn => {
+        btn.classList.remove('selected');
+      });
+
+      b.classList.add('selected');
+
+      const desc = $('foodDesc');
+
+      if (c==='Other Food'||c==='Other') {
+        desc.value = '';
+        desc.placeholder =
+          'Enter exactly what you ate or purchased';
+        desc.focus();
+      } else {
+        desc.value = c;
+      }
+    };
+
+    $('pics').appendChild(b);
+  });
+
+  /* SAVE FOOD */
+
+  function saveFood() {
+    if (!selectedCategory) {
+      $('picErr').textContent =
+        'Please select a food category.';
+
+      $('picErr').classList.remove('hide');
+      return;
+    }
+
+    const description = $('foodDesc').value.trim();
+
+    if (!description) {
+      $('picErr').textContent =
+        'Please enter what you ate or purchased.';
+
+      $('picErr').classList.remove('hide');
+      $('foodDesc').focus();
+      return;
+    }
+
+    const file = $('receipt').files[0];
+
+    if (!file || receiptUrl) {
+      save(selectedCategory,description);
+      return;
+    }
+
+    uploadReceipt(file, () => save(selectedCategory,description));
+  }
+
+  /* RECEIPT PHOTO: shrink it, send it to Drive, then save the expense */
+
+  $('receipt').addEventListener('change', () => { receiptUrl = ''; });
+
+  function uploadReceipt(file, done) {
+    if (busy) return;
+    busy = true;
+
+    const button = $('foodSaveBtn');
+    button.disabled = true;
+    button.textContent = 'Uploading receipt...';
+    $('picErr').classList.add('hide');
+
+    const finish = message => {
+      busy = false;
+      button.disabled = false;
+      button.textContent = 'Save Expense';
+      if (message) {
+        $('picErr').textContent = message;
+        $('picErr').classList.remove('hide');
+      } else {
+        done();
+      }
+    };
+
+    const image = new Image();
+    const temp = URL.createObjectURL(file);
+
+    image.onerror = () => finish('This photo could not be read. Choose another one.');
+
+    image.onload = () => {
+      const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(image.width * scale);
+      canvas.height = Math.round(image.height * scale);
+      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(temp);
+
+      const id = Date.now() + '_' + Math.random().toString(36).slice(2,8);
+
+      fetch(API_URL, {
+        method:'POST',
+        mode:'no-cors',
+        body:new URLSearchParams({
+          uploadId:id,
+          filename:'receipt_' + id + '.jpg',
+          base64:canvas.toDataURL('image/jpeg',0.75).split(',')[1]
+        })
+      }).then(() => check(id,0),
+        () => finish('Receipt upload failed. Check your internet.'));
+    };
+
+    image.src = temp;
+
+    function check(id, tries) {
+      const again = () => {
+        if (tries >= 20) return finish('Receipt upload timed out. Try again.');
+        setTimeout(() => check(id, tries+1), 1500);
+      };
+
+      google.script.run
+        .withSuccessHandler(r => {
+          if (r.status === 'done') {
+            receiptUrl = r.url;
+            finish();
+          } else if (r.status === 'error') {
+            finish('Receipt upload failed.');
+          } else {
+            again();
+          }
+        })
+        .withFailureHandler(again)
+        .getUploadStatus(id);
+    }
+  }
+
+  /* SAVE TRANSACTION */
+
+  function save(category,description) {
+    if (busy) return;
+
+    busy = true;
+
+    const saveButton = $('foodSaveBtn');
+
+    saveButton.disabled = true;
+    saveButton.textContent = 'Saving...';
+
+    google.script.run
+
+      .withSuccessHandler(() => {
+        busy = false;
+
+        saveButton.disabled = false;
+        saveButton.textContent = 'Save Expense';
+
+        selectedCategory = '';
+
+        $('foodDesc').value = '';
+        $('foodNotes').value = '';
+
+        document.querySelectorAll('#pics button').forEach(btn => {
+          btn.classList.remove('selected');
+        });
+
+        go('doneScr');
+      })
+
+      .withFailureHandler(err => {
+        busy = false;
+
+        saveButton.disabled = false;
+        saveButton.textContent = 'Save Expense';
+
+        $('picErr').textContent =
+          err && err.message ? err.message : 'Unable to save entry.';
+
+        $('picErr').classList.remove('hide');
+      })
+
+      .addEntry({
+        date:$('date').value||today,
+        type:type,
+        amount:amt,
+        description:description,
+        category:category,
+        notes:$('foodNotes').value,
+        receiptUrl:type==='Expense' ? receiptUrl : ''
+      });
+  }
+
+  /* BALANCE DISPLAY */
+
+  function paint(d) {
+    $('left').textContent = fmt(d.left);
+    $('left2').textContent = fmt(d.left);
+
+    $('moneyBox').classList.toggle('neg',d.left<0);
+    $('moneyBox2').classList.toggle('neg',d.left<0);
+
+    owed = d.owedToMom;
+
+    $('owed').textContent = money(d.owedToMom);
+    $('owed2').textContent = money(d.owedToMom);
+
+    $('oweBox').classList.toggle('hide',d.owedToMom<=0);
+    $('oweBox2').classList.toggle('hide',d.owedToMom<=0);
+  }
+
+  function refresh() {
+    google.script.run
+      .withSuccessHandler(paint)
+      .withFailureHandler(e => console.error(e))
+      .getDashboard(cur);
+  }
+
+  /* MONTHLY REPORT */
+
+  function load() {
+    google.script.run
+
+      .withSuccessHandler(d => {
+        paint(d);
+
+        if (!d.foodBreakdown) {
+          const foods = ['Tea','Chicken Biryani','Beef Biryani','Other Food'];
+          d.foodBreakdown = d.categories.filter(x => foods.includes(x.name));
+          d.foodTotal = d.foodBreakdown.reduce((sum,x) => sum + x.amount, 0);
+        }
+
+        $('income').textContent = fmt(d.income);
+        $('transfer').textContent = fmt(d.transfer);
+        $('spent').textContent = fmt(d.expenses);
+        $('fromMom').textContent = fmt(d.fromMom);
+
+        /* Food breakdown */
+
+        $('foodReport').innerHTML =
+          d.foodBreakdown.map(x => `
+            <div class="food-report-row">
+              <span>${esc(x.name)}</span>
+              <b>AED ${fmt(x.amount)}</b>
+            </div>
+          `).join('') + `
+            <div class="food-report-row">
+              <b>Total food expenses</b>
+              <b>AED ${fmt(d.foodTotal)}</b>
+            </div>
+          `;
+
+        /* General categories */
+
+        $('categories').innerHTML =
+          d.categories.map(x => `
+            <div class="row">
+              <span class="ri">
+                ${icon(CI[x.name])}
+              </span>
+              <div class="m">
+                <b>${esc(x.name)}</b>
+              </div>
+              <div class="a">${fmt(x.amount)}</div>
+            </div>
+          `).join('') ||
+          '<div class="empty">No spending yet</div>';
+
+        /* Transaction history */
+
+        $('transactions').innerHTML =
+          d.recent.map(x => {
+            const mom =
+              x.type==='From mom'||x.type==='Income';
+
+            const back = x.type==='Back to mom';
+
+            const ic =
+              x.type==='Income' ? icon('work') :
+              x.type==='Transfer' ? icon('home') :
+              x.type==='From mom' ? icon('user') :
+              back ? icon('undo') :
+              icon(CI[x.category]);
+
+            return `
+              <div class="row">
+
+                <span class="ri ${mom?'v':back?'b':''}">
+                  ${ic}
+                </span>
+
+                <div class="m">
+                  <b>${esc(x.description||x.category)}</b>
+                  <span>${esc(x.date)}</span>
+                  <span class="transaction-time">
+                    ${esc(x.time||'Time not recorded')}
+                  </span>
+                  <span>${esc(x.category||x.type)}</span>
+                  ${/^https:/.test(x.receiptUrl||'')
+                    ? `<a class="receipt" href="${esc(x.receiptUrl)}" target="_blank" rel="noopener">🧾 View receipt</a>`
+                    : ''}
+                </div>
+
+                <div class="a ${mom?'plus':''}">
+                  ${mom?'+':''}${fmt(x.amount)}
+                </div>
+
+                <button
+                  class="x"
+                  aria-label="Delete"
+                  onclick="del(${Number(x.row)})"
+                >
+                  ${icon('trash')}
+                </button>
+
+              </div>
+            `;
+          }).join('') ||
+          '<div class="empty">Nothing recorded yet</div>';
+
+      })
+
+      .withFailureHandler(e => {
+        alert(e.message||'Unable to load report.');
+      })
+
+      .getDashboard(cur);
+  }
+
+  /* PDF DOWNLOAD */
+
+  function downloadPdf() {
+    const btn = $('pdfBtn');
+    const txt = $('pdfTxt');
+
+    btn.disabled = true;
+    txt.textContent = 'Preparing PDF...';
+
+    $('pdfLink').classList.add('hide');
+
+    google.script.run
+
+      .withSuccessHandler(r => {
+        btn.disabled = false;
+        txt.textContent = 'Download Monthly PDF';
+
+        const bin = atob(r.base64);
+        const bytes = new Uint8Array(bin.length);
+
+        for (let i=0;i<bin.length;i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+
+        const url = URL.createObjectURL(
+          new Blob([bytes],{type:'application/pdf'})
+        );
+
+        const l = $('pdfLink');
+
+        l.href = url;
+        l.download = r.name;
+        l.target = '_blank';
+
+        l.classList.remove('hide');
+        l.click();
+      })
+
+      .withFailureHandler(err => {
+        btn.disabled = false;
+        txt.textContent = 'Download Monthly PDF';
+
+        alert(err.message||'PDF download failed.');
+      })
+
+      .getMonthlyPdf(cur);
+  }
+
+  /* RETURN MONEY TO MOM */
+
+  function giveAll() {
+    if (owed<=0) return;
+
+    if (!confirm('Give back '+money(owed)+' to mom?')) {
+      return;
+    }
+
+    google.script.run
+
+      .withSuccessHandler(() => {
+        refresh();
+
+        if ($('view').classList.contains('on')) {
+          load();
+        }
+      })
+
+      .withFailureHandler(e => alert(e.message))
+
+      .addEntry({
+        date:dayDefault(),
+        type:'Back to mom',
+        amount:owed
+      });
+  }
+
+  /* DELETE TRANSACTION */
+
+  function del(row) {
+    if (!confirm('Delete this transaction?')) return;
+
+    google.script.run
+
+      .withSuccessHandler(load)
+
+      .withFailureHandler(e => alert(e.message))
+
+      .deleteEntry(row,cur);
+  }
+
+  /* MONTH HISTORY */
+
+  function loadMonths() {
+    $('monthList').innerHTML =
+      '<div class="empty">Loading months...</div>';
+
+    google.script.run
+
+      .withSuccessHandler(list => {
+        $('monthList').innerHTML =
+          list.map(m => `
+            <button
+              class="mcard ${m.month===cur?'cur':''}"
+              onclick="openMonth('${m.month}')"
+            >
+
+              <div class="mh">
+                <b>${monthName(m.month)}</b>
+
+                ${m.month===thisMonth
+                  ? '<span class="chip">This month</span>'
+                  : ''}
+              </div>
+
+              <div class="ml2">Money I have</div>
+
+              <div class="mv ${m.left<0?'neg':''}">
+                AED ${fmt(m.left)}
+              </div>
+
+              <div class="mr">
+                <span>Salary <b>${fmt(m.income)}</b></span>
+                <span>Spent <b>${fmt(m.expenses)}</b></span>
+                <span>Sent home <b>${fmt(m.transfer)}</b></span>
+              </div>
+
+            </button>
+          `).join('') ||
+          '<div class="empty">No months yet</div>';
+      })
+
+      .withFailureHandler(e => {
+        $('monthList').innerHTML =
+          '<div class="err">'+esc(e.message)+'</div>';
+      })
+
+      .getMonths();
+  }
+
+  function openMonth(ym) {
+    cur = ym;
+    paintMonth();
+    go('view');
+  }
+
+  /* INITIALIZE */
+
+  paintMonth();
+  paintIcons();
+  go('home');
+
+</script>
+</body>
+</html>
